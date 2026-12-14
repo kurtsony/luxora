@@ -6,7 +6,7 @@ from django.contrib.auth.models import User
 
 @strawberry.field
 @login_required
-def protected_data(self, info) -> str:
+def protected_data(self, info: strawberry.Info) -> str:
     user_data = get_user_data(info.context.LOGIN_USER)  # hypothetical method
     if not user_data:  # Check if user_data is None
         raise Exception("No data found for user")

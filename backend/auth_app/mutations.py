@@ -82,7 +82,7 @@ class AuthMutations:
 
     @strawberry.mutation
     @issue_tokens_on_login
-    def login(self, info, username: str, password: str) -> LoginResult:
+    def login(self, info: strawberry.Info, username: str, password: str) -> LoginResult:
         request = info.context["request"]
 
         # Prevent multiple logins
@@ -98,15 +98,14 @@ class AuthMutations:
 
         user = authenticate(username=username, password=password)
         if user:
-            jwt_access_token = request.COOKIES.get("JWT_ACCESS_TOKEN")
+            info.context.LOGIN_USER = user
             logger.info(f"User {user.username} logged in successfully.")
-            print(f"User {user.username} logged in with email: {user.email}")  # Print user email
 
             return LoginResult(
                 success=True,
                 username=user.username,
                 email=user.email,
-                token=jwt_access_token,
+                token=None,
                 errors=None,
             )
 
@@ -115,8 +114,8 @@ class AuthMutations:
 
     @strawberry.mutation
     @revoke_tokens_on_logout
-    def logout(self, info) -> bool:
-        info.context["LOGOUT_USER"] = True
+    def logout(self, info: strawberry.Info) -> bool:
+        info.context.LOGOUT_USER = True
         logger.info("User logged out successfully.")
         return True
 
