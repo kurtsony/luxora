@@ -1,5 +1,5 @@
 # Step 1: Use the official Node.js image as the base image
-FROM node:18-alpine
+FROM node:22-alpine
 
 # Step 2: Set the working directory inside the container
 WORKDIR /app
@@ -8,7 +8,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Step 4: Install the dependencies
-RUN npm install
+RUN npm ci
 
 # Step 5: Copy the rest of your frontend code into the container
 COPY . .
