@@ -22,7 +22,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-n_i34=_vo37j&6k+da1t2#5oovj^*t7690%bsjx99$7*yq3kx!"
+SECRET_KEY = config('SECRET_KEY')
 
 
 DATABASES = {
@@ -38,7 +38,7 @@ DATABASES = {
 
 
 
-DEBUG = True
+DEBUG = config('DEBUG', default=False, cast=bool)
 
 ALLOWED_HOSTS = ["team2-dreamteam.onrender.com", "127.0.0.1", "localhost"]
 
@@ -77,6 +77,7 @@ JET_THEMES = [
 
 JET_SIDE_MENU_COMPACT = True
 
+JAZZMIN_UI_TWEAKS = {'theme': 'darkly'}
 JAZZMIN_SETTINGS = {
     "site_title": "Luxora Admin",
     "site_header": "LUXORA Dashboard",
@@ -93,7 +94,6 @@ JAZZMIN_SETTINGS = {
     "show_ui_builder": True,
     "navigation_expanded": True,
     "hide_apps": [],
-    "default_theme": "darkly",
     "custom_js": None,
     "custom_css": "css/custom.css",
     "changeform_format": "horizontal_tabs",
@@ -115,7 +115,7 @@ CORS_ALLOWED_ORIGINS = [
     "https://luxora-eight.vercel.app",
 ]
 
-CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_ALL_ORIGINS = False
 CORS_ALLOW_CREDENTIALS = True
 ROOT_URLCONF = "backend_store_online.urls"
 
@@ -147,7 +147,7 @@ EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = "akdattingal@gmail.com"
-EMAIL_HOST_PASSWORD = "aeny jtjz iniy qkjl "  # Use App Password, NOT email password
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 
 JWT_ACCESS_TOKEN_EXPIRATION_DELTA = timezone.timedelta(seconds=60)
 JWT_REFRESH_TOKEN_EXPIRATION_DELTA = timezone.timedelta(days=7)
@@ -155,7 +155,7 @@ JWT_REFRESH_TOKEN_EXPIRATION_DELTA = timezone.timedelta(days=7)
 JWT_ACCESS_TOKEN_COOKIE_NAME = "JWT_ACCESS_TOKEN"
 JWT_REFRESH_TOKEN_COOKIE_NAME = "JWT_REFRESH_TOKEN"
 
-JWT_COOKIE_SECURE = False
+JWT_COOKIE_SECURE = not DEBUG
 JWT_COOKIE_HTTP_ONLY = True
 JWT_SECRET_KEY = SECRET_KEY
 

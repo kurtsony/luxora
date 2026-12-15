@@ -6,7 +6,7 @@ import { AuthProvider, useAuth } from './AuthContext';
 vi.mock('graphql-request', () => {
   return {
     gql: vi.fn((query) => query),
-    GraphQLClient: vi.fn().mockImplementation(() => {
+    GraphQLClient: vi.fn().mockImplementation(function () {
       return {
         request: vi.fn().mockResolvedValue({ userIdByUsername: 'mock-user-id' })
       };
